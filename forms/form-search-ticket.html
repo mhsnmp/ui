@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جستجوی بلیط اتوبوس</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, button {
+            padding: 10px;
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 10px;
+        }
+        .response {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>جستجوی بلیط اتوبوس</h1>
+
+    <!-- فرم جستجو -->
+    <form id="searchForm">
+        <label for="origin">مبدا:</label>
+        <input type="text" id="origin" name="origin" placeholder="مثلا: اصفهان" required>
+
+        <label for="destination">مقصد:</label>
+        <input type="text" id="destination" name="destination" placeholder="مثلا: مشهد" required>
+
+        <label for="date">تاریخ:</label>
+        <input type="date" id="date" name="date" required>
+
+        <button type="submit">جستجو</button>
+    </form>
+
+    <!-- نمایش پاسخ -->
+    <div id="response" class="response">
+        <!-- پاسخ API اینجا نمایش داده می‌شود -->
+    </div>
+
+    <script>
+        // ارسال فرم و دریافت پاسخ از DeepSeek API
+        document.getElementById("searchForm").addEventListener("submit", function (event) {
+            event.preventDefault(); // جلوگیری از ارسال سنتی فرم
+
+            // دریافت مقادیر فرم
+            const origin = document.getElementById("origin").value;
+            const destination = document.getElementById("destination").value;
+            const date = document.getElementById("date").value;
+
+            // ساخت جمله ورودی
+            const prompt = `لیست بلیط‌های اتوبوس ${origin} به ${destination} برای تاریخ ${date} را ارائه دهید.`;
+
+            // ارسال درخواست به DeepSeek API
+            fetch('https://api.deepseek.com/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer sk-c7f9f67afab944a0a7f02a55bc7ce123'
+                },
+                body: JSON.stringify({
+                    model: "deepseek-chat", // مدل مورد نظر
+                    messages: [
+                        { role: "user", content: prompt } // جمله ساخته‌شده
+                    ],
+                    stream: false // آیا خروجی جریانی مورد نیاز است؟
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('پاسخ API:', data); // بررسی ساختار پاسخ API
+
+                // نمایش پاسخ در صفحه
+                const responseDiv = document.getElementById("response");
+                if (data.choices && data.choices.length > 0) {
+                    const message = data.choices[0].message.content;
+                    responseDiv.textContent = message; // نمایش محتوای پیام
+                } else {
+                    responseDiv.textContent = "پاسخی دریافت نشد.";
+                }
+            })
+            .catch(error => {
+                console.error('خطا در دریافت داده‌ها:', error);
+                alert('خطا در دریافت داده‌ها. لطفا دوباره تلاش کنید.');
+            });
+        });
+    </script>
+
+</body>
+</html>

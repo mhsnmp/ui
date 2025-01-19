@@ -1,0 +1,299 @@
+/* فایل style.css */
+@font-face {
+  font-family: 'shabnam';
+  src: url('fonts/FontsFree-Net-ir_sans.ttf') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+body, html {
+  overflow-x: hidden; /* غیرفعال کردن اسکرول افقی */
+  width: 100%; /* عرض صفحه را به 100% محدود کنید */
+  max-width: 100%; /* اطمینان حاصل کنید که عرض از 100% بیشتر نشود */
+}
+:root {
+  --primary-color: #258bd5;
+  --secondary-color: #f4f4f9;
+  --text-color: black;
+  --white: #fff;
+  --black: #000;
+  --transition-duration: 0.3s;
+  --border-radius: 36px;
+  --icon-size: 30px;
+}
+
+* {
+  font-family: 'shabnam', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  place-self: center;
+  background-color: var(--secondary-color);
+}
+
+.listar-header-category-name {
+  font-size: 10px;
+  color: var(--text-color);
+}
+
+.listar-category-icon-wrapper {
+  position: relative;
+  place-self: center;
+  margin-top: 5px;
+  margin-bottom: 35px;
+}
+.listar-search-categories {
+  width: 100%; /* عرض والد به 100% تنظیم شده است */
+  max-width: 100%;
+  position: absolute;
+  transform: translate(-50%, 0%);
+  padding: 0; /* padding اضافی حذف شده است */
+  color: var(--white);
+  max-height: 140px;
+  height: auto; /* ارتفاع به صورت خودکار تنظیم می‌شود */
+  text-align: center;
+  z-index: 4;
+  font-size: 0;
+  line-height: 0;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  bottom: 10px;
+  left: 50%;
+}
+
+.listar-listing-categories {
+  padding: 10px 0px; /* padding اضافه شده برای فاصله از لبه‌ها */
+  flex: 0 0 calc(25% - 5px);
+}
+
+.listar-listing-categories a {
+  box-sizing: border-box; /* padding و border در عرض محاسبه می‌شوند */
+  text-align: center; /* متن در وسط قرار می‌گیرد */
+  padding: 5px 0; /* padding داخلی */
+  margin: 0; /* margin حذف شده است */
+  color: var(--white);
+  font-weight: 500;
+  font-size: 10px;
+  border-radius: 20px;
+  transition: all var(--transition-duration) ease;
+}
+
+.listar-listing-categories a:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* افکت hover */
+}
+
+
+.listar-category-icon-box {
+  position: absolute;
+  top: 0;
+  background-color: var(--primary-color);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  line-height: var(--icon-size);
+  text-align: center;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.listar-search-categories .listar-listing-categories span {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  line-height: var(--icon-size);
+  display: flex;
+  position: relative;
+  border-radius: 50%;
+}
+
+.listar-search-categories .listar-listing-categories span:before {
+  transition-duration: var(--transition-duration);
+  transition-property: transform;
+  transform: initial;
+  display: inline-block;
+  font-size: 14px;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  line-height: var(--icon-size);
+  text-align: center;
+  border-radius: 50%;
+}
+
+.icon-moon:before {
+  content: "\e949";
+  left: 1px;
+}
+
+[class^="icon-"]:before,
+[class*=" icon-"]:before {
+  font-family: "icon" !important;
+  position: relative;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.listar-search-categories .listar-listing-categories span:after {
+  content: "";
+  display: inline-block;
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  border-radius: 50%;
+  z-index: -1000;
+  background-color: var(--white);
+  transition: all var(--transition-duration) ease-in-out;
+}
+
+.listar-search-categories {
+  transition: all 0.6s ease-out;
+}
+
+.listar-search-categories.listar-categories-fixed-bottom {
+  top: 15%;
+  display: flex;
+  flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+}
+
+.listar-search-categories .listar-listing-categories span:after {
+  background-color: var(--white);
+  border-radius: 50px 50px 10px;
+  transform: rotate(45deg);
+}
+
+.itemtour {
+  min-height: 200px;
+  display: flex;
+  border-radius: 15px;
+  background-size: cover;
+  align-items: flex-end;
+  justify-content: flex-start;
+  width: 350px;
+  position: relative;
+}
+
+.itemtour:after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+}
+
+.overlay-text {
+  position: absolute;
+  color: var(--white);
+  font-size: 20px;
+  text-align: center;
+  z-index: 2;
+  font-weight: bold;
+  padding: 1em;
+  margin-bottom: 1.3em;
+}
+
+.overlay-text1 {
+  position: absolute;
+  color: var(--white);
+  font-size: 14px;
+  text-align: center;
+  z-index: 2;
+  padding: 1em;
+}
+
+.itemtour1 {
+  margin: 15px 0px;
+  width: 100%;
+}
+
+body {
+  width: 400px;
+  place-self: center;
+  text-align: -webkit-center;
+}
+
+.carousel {
+  position: relative;
+  width: 90%!important;
+  margin: 20px 0px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.carousel-inner {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  width: 100%;
+}
+
+.card {
+  border: 1px solid #a7a7a7;
+  border-radius: 10px;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  background-color: var(--white);
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.card h2 {
+  margin: 15px 10px;
+    font-size: 20px;
+}
+
+.card p {
+  margin: 15px 10px;
+
+  font-size: 12px;
+  color: #555;
+}
+
+.card button {
+  background-color: #007bff;
+  color: var(--white);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 10px;
+    transition: background-color var(--transition-duration);
+}
+
+.card button:hover {
+  background-color: #0056b3;
+}
+
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: var(--white);
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  border-radius: 50%;
+}
+
+.carousel-control.prev {
+  left: 10px;
+}
+
+.carousel-control.next {
+  right: 10px;
+}

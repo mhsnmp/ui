@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لیست سایت‌های فروش بلیط اتوبوس اصفهان به مشهد</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>لیست سایت‌های فروش بلیط اتوبوس اصفهان به مشهد</h1>
+
+    <table id="busTable">
+        <thead>
+            <tr>
+                <th>نام سایت</th>
+                <th>قیمت (تومان)</th>
+                <th>لینک خرید</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- ردیف‌ها به صورت داینامیک توسط JavaScript اضافه می‌شوند -->
+        </tbody>
+    </table>
+
+    <script>
+        // داده‌های نمونه (مشابه خروجی API)
+        const apiData = [
+            {
+                name: "قاصدک ۲۴ (Ghasedak24)",
+                price: "از ۴۰۰,۰۰۰ تومان (معمولی) تا ۶۷۵,۰۰۰ تومان (VIP)",
+                link: "https://ghasedak24.com/bus-ticket/esfahan-mashhad"
+            },
+            {
+                name: "MrBilit",
+                price: "از ۳۹۸,۰۰۰ تومان (معمولی) تا ۶۷۵,۰۰۰ تومان (VIP)",
+                link: "https://mrbilit.com/buses/esfahan-mashhad"
+            },
+            {
+                name: "پایانه‌ها (Payaneha)",
+                price: "از ۴۰۰,۰۰۰ تومان (معمولی)",
+                link: "https://www.payaneha.com/busticket/search/%D8%AE%D8%B1%DB%8C%D8%AF-%D8%A8%D9%84%DB%8C%D8%B7-%D8%A7%D8%AA%D9%88%D8%A8%D9%88%D8%B3-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%A8%D9%87-%D9%85%D8%B4%D9%87%D8%AF"
+            },
+            {
+                name: "پایاسفر (Payasafar)",
+                price: "از ۴۰۰,۰۰۰ تومان (معمولی)",
+                link: "https://payasafar.com/bus/esfahan-mashhad"
+            },
+            {
+                name: "Safararia",
+                price: "از ۴۰۰,۰۰۰ تومان (معمولی)",
+                link: "https://safararia.ir/bus/search/esfahan/mashhad"
+            },
+            {
+                name: "سفر ۷۲۴ (Safar724)",
+                price: "از ۴۰۰,۰۰۰ تومان (معمولی)",
+                link: "https://safar724.com/bus/esfahan-mashhad"
+            },
+            {
+                name: "OrientTrips",
+                price: "از ۴۰۰,۰۰۰ تومان (معمولی)",
+                link: "https://orienttrips.com/bus"
+            },
+            {
+                name: "IranRoute",
+                price: "از ۴۰۰,۰۰۰ تومان (معمولی)",
+                link: "https://iranroute.com/online-booking/iran-bus-tickets"
+            },
+            {
+                name: "بازارگاه (Bazargah)",
+                price: "از ۴۰۰,۰۰۰ تومان (معمولی)",
+                link: "https://bazargah.com/bus-ticket/search/esfahan-to-mashhad"
+            },
+            {
+                name: "SnappTrip",
+                price: "از ۴۰۰,۰۰۰ تومان (معمولی)",
+                link: "https://www.snapptrip.com/bus/21310000-Esfahan/31310000-Mashhad"
+            }
+        ];
+
+        // تابع برای پر کردن جدول با داده‌های API
+        function fillTable(data) {
+            const tableBody = document.querySelector("#busTable tbody");
+            tableBody.innerHTML = ""; // پاک کردن محتوای قبلی
+
+            data.forEach(item => {
+                const row = document.createElement("tr");
+
+                // ستون نام سایت
+                const nameCell = document.createElement("td");
+                nameCell.textContent = item.name;
+                row.appendChild(nameCell);
+
+                // ستون قیمت
+                const priceCell = document.createElement("td");
+                priceCell.textContent = item.price;
+                row.appendChild(priceCell);
+
+                // ستون لینک خرید
+                const linkCell = document.createElement("td");
+                const link = document.createElement("a");
+                link.href = item.link;
+                link.textContent = "ورود به سایت";
+                link.target = "_blank"; // باز کردن لینک در تب جدید
+                linkCell.appendChild(link);
+                row.appendChild(linkCell);
+
+                // اضافه کردن ردیف به جدول
+                tableBody.appendChild(row);
+            });
+        }
+
+        // فراخوانی تابع برای پر کردن جدول با داده‌های نمونه
+        fillTable(apiData);
+
+        
+        fetch('https://api.example.com/bus-tickets')
+            .then(response => response.json())
+            .then(data => fillTable(data))
+            .catch(error => console.error('خطا در دریافت داده‌ها:', error));
+        
+    </script>
+
+</body>
+</html>

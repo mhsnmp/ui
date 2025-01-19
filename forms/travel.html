@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم برنامه سفر</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="loadHeader.js" defer></script>
+
+    <style>
+        button
+        {
+            width: 15%;
+            border-radius: 50px 0px 0px 50px;
+            fill: #5C6BC0;
+            height: 48px;
+            background-color: #5C6BC0;
+            border: 1px solid #E1E1E1;
+        }
+    select#city{
+        border-radius: 0px 50px 50px 0px;
+        border: 1px solid #E1E1E1;
+    }  
+    </style>
+</head>
+<body>
+    
+    <h1>فرم اطلاعات سفر</h1>
+    <form action="phpcode/travelgo.php" method="post">
+       
+        <label for="city">شهر</label>
+       <div id="searchArea" style="display: flex;">
+         <button type="button" id="get-location" ><img src="../img/pin.svg" style="width: 80% ; padding-top: 5px;"></button>
+        <select name="city" id="city" required>
+            <option value="اصفهان">اصفهان</option>
+            <option value="تهران">تهران</option>
+            <option value="شیراز">شیراز</option>
+        </select>
+    </div>
+        <!-- فیلد نوع جاذبه -->
+        <label for="attraction">نوع جاذبه</label>
+        <select name="attraction" id="attraction" required>
+            <option value="تاریخی">تاریخی</option>
+            <option value="طبیعی">طبیعی</option>
+            <option value="فرهنگی">فرهنگی</option>
+            <option value="مذهبی">مذهبی</option>
+            <option value="بازار گردی">بازار گردی</option>
+        </select>
+        <label for="time">زمان بازدید</label>
+        <select name="time" id="time" required>
+            <option value="یک روز کامل">یک روز کامل</option>
+            <option value="نصف روز">نصف روز</option>
+            <option value="سه ساعته">سه ساعته</option>
+        </select>
+        <label>معلولیت</label>
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="disability" id="disability_yes" value="yes" required>
+                دارم
+            </label>
+            <label>
+                <input type="radio" name="disability" id="disability_no" value="no">
+                ندارم
+            </label>
+        </div>
+
+        <label for="transport">نوع وسیله حمل و نقل</label>
+        <select name="transport" id="transport" required>
+            <option value="ماشین شخصی">ماشین شخصی</option>
+            <option value="وسیله نقلیه عمومی">وسیله نقلیه عمومی</option>
+            <option value="پیاده روی">پیاده روی</option>
+        </select>
+        <div style="display: flex; justify-content: space-between;">
+            <input type="submit" value="جستجو">
+            <button type="button" onclick="goBack()" style="border-radius: 5px; color:#fff; background-color: dimgrey;">بازگشت</button>
+        </div>
+        
+    </form>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+        // دریافت موقعیت کاربر
+document.getElementById('get-location').addEventListener('click', function() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError, {
+            enableHighAccuracy: true, // استفاده از دقت بالا
+            timeout: 10000, // زمان‌دهی ۱۰ ثانیه
+            maximumAge: 0 // عدم استفاده از موقعیت کش‌شده
+        });
+    } else {
+        alert("مرورگر شما از Geolocation پشتیبانی نمی‌کند.");
+    }
+});
+
+// نمایش موقعیت و دریافت نام شهر
+function showPosition(position) {
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+
+    // استفاده از OpenStreetMap Nominatim برای دریافت نام شهر
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`)
+        .then(response => response.json())
+        .then(data => {
+            const city = data.address.city || data.address.town || data.address.village;
+            if (city) {
+                const cityInPersian = translateCityToPersian(city); // تبدیل نام شهر به فارسی
+                const citySelect = document.getElementById('city');
+                const existingOption = Array.from(citySelect.options).find(option => option.value === cityInPersian);
+
+                if (existingOption) {
+                    // اگر شهر در لیست موجود است، آن را انتخاب کنید
+                    existingOption.selected = true;
+                } else {
+                    // اگر شهر در لیست موجود نیست، آن را به لیست اضافه کنید
+                    const newOption = document.createElement('option');
+                    newOption.value = cityInPersian;
+                    newOption.text = cityInPersian;
+                    citySelect.appendChild(newOption);
+                    newOption.selected = true;
+                }
+            } else {
+                alert("شهر شما یافت نشد.");
+            }
+        })
+        .catch(error => {
+            console.error("خطا در دریافت نام شهر:", error);
+            alert("خطا در دریافت نام شهر.");
+        });
+}
+
+// نمایش خطا
+function showError(error) {
+    switch(error.code) {
+        case error.PERMISSION_DENIED:
+            alert("دسترسی به موقعیت شما رد شد.");
+            break;
+        case error.POSITION_UNAVAILABLE:
+            alert("اطلاعات موقعیت در دسترس نیست. لطفاً مطمئن شوید که GPS و اینترنت شما فعال است.");
+            break;
+        case error.TIMEOUT:
+            alert("دریافت موقعیت زمان‌بر شد. لطفاً دوباره تلاش کنید.");
+            break;
+        default:
+            alert("خطای ناشناخته رخ داد.");
+    }
+}
+
+// تبدیل نام شهر به فارسی
+function translateCityToPersian(city) {
+    const cityMapping = {
+        "Tehran": "تهران",
+        "Isfahan": "اصفهان",
+        "Shiraz": "شیراز",
+        "Mashhad": "مشهد",
+        "Tabriz": "تبریز",
+        "Yazd": "یزد",
+        "Kerman": "کرمان",
+        "Ahvaz": "اهواز",
+        "Qom": "قم",
+        "Rasht": "رشت",
+        // اضافه کردن شهرهای دیگر به همین شکل
+    };
+
+    // اگر شهر در فهرست موجود بود، نام فارسی آن را برگردان
+    return cityMapping[city] || city; // اگر ترجمه نشد، همان نام انگلیسی را برگردان
+}
+    </script>
+</body>
+</html>

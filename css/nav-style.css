@@ -1,0 +1,70 @@
+@font-face {
+    font-family: 'shabnam';
+    src: url('fonts/FontsFree-Net-ir_sans.ttf') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    font-family: 'shabnam';
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.divnav{
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    align-content: center;
+    padding: 5px 0px;
+
+}
+.navbar {
+    z-index: 10;
+    position: unset;
+    margin: 0 auto;
+    bottom: 0px;
+    width: 90%; 
+    background-color: #fff;
+    border-radius: 50px;
+    display: flex;
+    justify-content: space-around;
+    padding: 0;
+}
+.navbar p{
+    margin-block-start: 1em;
+    margin-block-end: 0em;
+    color: rgb(62, 62, 62);
+    font-size: 11px;
+}.divnava{
+    width: 25%;
+    display: flex
+;
+    justify-content: center;
+}
+.navbar a {
+    color: rgb(133, 133, 133);
+    text-decoration: none;
+    margin: 0px;
+    padding: 5px 5px;
+    display: flex;
+    width: 50%;
+    font-size: 12px;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+}
+.navbar a:hover {
+    color: #000;
+    width: 53%;
+    transition: transform 0.5s;
+    border-radius: 10px;
+background-color: #ededed;
+}
+.divnava span{
+    color: rgb(62, 62, 62);
+}
+span{
+    font-size: 15px;
+}

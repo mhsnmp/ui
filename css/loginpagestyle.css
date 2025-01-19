@@ -1,0 +1,94 @@
+/* فایل style.css */
+@font-face {
+    font-family: 'shabnam';
+    src: url('fonts/FontsFree-Net-ir_sans.ttf') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    font-family: 'shabnam';
+}
+body{
+	background-image: url("../img/loginimg.jpg");
+	margin: 0;
+	padding: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	background-size: cover;
+}
+.main{
+backdrop-filter: blur(5px);
+-webkit-backdrop-filter: blur(5px);
+	width: 80%;
+	border: solid 2px rgb(255, 255, 255);
+	height: 60vh;
+	overflow: hidden;
+	background: rgba(255, 255, 255, 0.579);
+		border-radius: 10px;
+		box-shadow: rgb(59 59 59) 0px 20px 30px -10px;}
+		#chk{
+	display: none;
+}
+.signup{
+
+	position: relative;
+    display: flex
+;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: stretch;
+
+}
+label{
+    color: #5e5df0;
+	font-size: 1.2em;
+	justify-content: center;
+	display: flex;
+	font-weight: bold;
+	cursor: pointer;
+	transition: .5s ease-in-out;
+}
+input{
+	width: 60%;
+	height: 10px;
+	background: #ffffff;
+    box-shadow: rgb(0 0 0 / 8%) 0px 20px 20px -10px;
+    justify-content: center;
+	display: flex;
+	margin: 20px auto;
+	padding: 8% 18%;
+		border: 5px solid #f8f8f8;
+	outline: none;
+	border-radius: 50px;
+}
+button{
+	width: 100%;
+	height: 45px;
+	margin: 0px auto;
+	justify-content: center;
+	display: block;
+	color: rgb(255, 255, 255);
+	background: #5E5DF0;
+	font-size: 1em;
+	font-weight: bold;
+	outline: none;
+	border: none;
+	margin-bottom: 20px;
+	border-radius: 50px;
+	transition: .2s ease-in;
+	cursor: pointer;
+	box-shadow: rgb(94 93 240) 0px 20px 30px -10px;}
+button:hover{
+    color: #5E5DF0;
+	background: #ffffff;
+}
+form{
+	display: flex
+	;
+		flex-direction: column;
+		justify-content: space-evenly;
+}

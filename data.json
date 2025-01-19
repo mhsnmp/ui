@@ -1,0 +1,22 @@
+{
+    "cards": [
+        {
+            "image": "img/TawheedTunnel.jpg",
+            "title": "عنوان کارت ۱",
+            "description": "توضیحات کارت ۱ اینجا قرار می‌گیرد.",
+            "link": "#"
+        },
+        {
+            "image": "img/TawheedTunnel.jpg",
+            "title": "عنوان کارت ۲",
+            "description": "توضیحات کارت ۲ اینجا قرار می‌گیرد.",
+            "link": "#"
+        },
+        {
+            "image": "img/TawheedTunnel.jpg",
+            "title": "عنوان کارت ۳",
+            "description": "توضیحات کارت ۳ اینجا قرار می‌گیرد.",
+            "link": "#"
+        }
+    ]
+}
