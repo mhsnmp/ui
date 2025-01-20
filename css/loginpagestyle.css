@@ -9,86 +9,136 @@
 * {
     font-family: 'shabnam';
 }
-body{
-	background-image: url("../img/loginimg.jpg");
-	margin: 0;
-	padding: 0;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	min-height: 100vh;
-	background-size: cover;
-}
-.main{
-backdrop-filter: blur(5px);
--webkit-backdrop-filter: blur(5px);
-	width: 80%;
-	border: solid 2px rgb(255, 255, 255);
-	height: 60vh;
-	overflow: hidden;
-	background: rgba(255, 255, 255, 0.579);
-		border-radius: 10px;
-		box-shadow: rgb(59 59 59) 0px 20px 30px -10px;}
-		#chk{
-	display: none;
-}
-.signup{
 
-	position: relative;
-    display: flex
-;
+.head {
+    margin: 30px auto 100px auto;
+        justify-self: center;
+    font-size: 20px;
+}
+
+.title {
+    font-size: 14px;
+	justify-self: center;
+
+}
+
+body {
+    margin: 0;
+    background-color: aliceblue;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-size: cover;
+}
+
+.main {
     width: 100%;
-    height: 100%;
-    justify-content: center;
-    align-items: stretch;
+    height: 100vh;
+	display: flex;
+	flex-direction: column;
 
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.579);
 }
-label{
-    color: #5e5df0;
-	font-size: 1.2em;
-	justify-content: center;
-	display: flex;
-	font-weight: bold;
-	cursor: pointer;
-	transition: .5s ease-in-out;
-}
-input{
-	width: 60%;
-	height: 10px;
-	background: #ffffff;
-    box-shadow: rgb(0 0 0 / 8%) 0px 20px 20px -10px;
-    justify-content: center;
-	display: flex;
-	margin: 20px auto;
-	padding: 8% 18%;
-		border: 5px solid #f8f8f8;
-	outline: none;
-	border-radius: 50px;
-}
-button{
-	width: 100%;
-	height: 45px;
-	margin: 0px auto;
-	justify-content: center;
-	display: block;
-	color: rgb(255, 255, 255);
-	background: #5E5DF0;
-	font-size: 1em;
-	font-weight: bold;
-	outline: none;
-	border: none;
-	margin-bottom: 20px;
-	border-radius: 50px;
-	transition: .2s ease-in;
-	cursor: pointer;
-	box-shadow: rgb(94 93 240) 0px 20px 30px -10px;}
-button:hover{
-    color: #5E5DF0;
-	background: #ffffff;
-}
-form{
+.otp-inputs{
 	display: flex
-	;
+;
+    flex-direction: row;
+}
+.verification-box input{
+	width: 50px;
+	height: 50px;
+	border-radius: 10px;
+	margin: 5px;
+}
+.signup {
+    position: relative;
+    display: flex;
+justify-content: center;
+width: 100%;
+    height: 100%;
+    align-items: stretch;
+    flex-direction: column;
+    }
+
+label {
+    color: #5e5df0;
+    font-size: 1.2em;
+    justify-content: center;
+    display: flex;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .5s ease-in-out;
+}
+
+input {
+	width: 60%;
+    height: 40px;
+    background: #ffffff;
+    justify-content: center;
+    display: flex;
+    margin: 50px auto;
+    padding: 4px 20px;
+    border: 2px solid #e6e6e6;
+    outline: none;
+    border-radius: 50px;}
+
+button {
+    width: 70%;
+    position: relative;
+	height: 47px;
+    margin: 0px auto 44px auto;
+    justify-content: center;
+    display: block;
+    color: rgb(255, 255, 255);
+    background: #5E5DF0;
+    font-size: 1em;
+    font-weight: bold;
+    outline: none;
+    border: none;
+    border-radius: 50px;
+    transition: .2s ease-in;
+    cursor: pointer;
+    box-shadow: rgb(94 93 240) 0px 20px 30px -10px;
+}
+
+button:hover {
+    color: #fff;
+    background: #4e4ecd;
+}
+
+form {
+	display: flex;
 		flex-direction: column;
-		justify-content: space-evenly;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+}
+.verification-box {
+	display: none; /* ابتدا مخفی باشد */
+	flex-direction: column;
+	align-items: center;
+	margin-top: 20px;
+}
+.verification-box input {
+	width: 35px;
+    height: 35px;
+    margin: 30px 3px;
+    padding: 10px;
+    border: 2px solid #e5e0e0;
+    border-radius: 14px;
+    outline: none;
+    justify-items: center;
+    font-size: 18px;
+}
+
+.verification-box button:hover {
+	background: #4a4acf;
+}
+.timer {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
 }

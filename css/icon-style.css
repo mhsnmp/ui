@@ -217,7 +217,7 @@ html {
 }
 
 body {
-  width: 400px;
+  width: 100%;
   place-self: center;
   text-align: -webkit-center;
 }

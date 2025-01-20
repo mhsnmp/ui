@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم ثبت نام</title>
+    <link rel="stylesheet" href="../css/register.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/babakhani/pwt.datepicker@master/dist/css/persian-datepicker.min.css">
+
+</head>
+<body>
+    <div class="main">
+        <div class="signup">
+            <div class="head">
+                <div>فرم ثبت نام</div>
+            </div>
+            <form id="registration-form" onsubmit="return validateForm()">
+                <!-- فیلد نام و نام خانوادگی -->
+                <div class="form-group">
+                    <label for="fullname">:نام و نام خانوادگی</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="نام و نام خانوادگی خود را وارد کنید" required>
+                </div>
+
+                <!-- رادیو باتن برای انتخاب جنسیت -->
+                <div class="form-group">
+                    <label for="birthdate">:جنسیت</label>
+                    <div class="radio-wrapper-19">
+                        <div class="radio-inputs-19">
+                          <label for="example-19-1">
+                            <input id="example-19-1" type="radio" name="radio-examples">
+                            <span class="name">خانم</span>
+                          </label>
+                          <label for="example-19-2">
+                            <input id="example-19-2" type="radio" name="radio-examples">
+                            <span class="name">آقا</span>
+                          </label>
+                        </div>
+                      </div>
+                </div>
+
+                <!-- فیلد تاریخ تولد -->
+                <div class="form-group">
+                    <label for="birthdate">:تاریخ تولد</label>
+                    <input type="text" id="birthdate" name="birthdate" placeholder="تاریخ تولد خود را انتخاب کنید" required>
+                </div>
+
+                <!-- فیلد ایمیل -->
+                <div class="form-group">
+                    <label for="email">:ایمیل</label>
+                    <input type="email" id="email" name="email" placeholder="ایمیل خود را وارد کنید" required>
+                </div>
+
+                <!-- دکمه ارسال -->
+                <button type="submit">ثبت نام</button>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/gh/babakhani/pwt.datepicker@master/dist/js/persian-date.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/babakhani/pwt.datepicker@master/dist/js/persian-datepicker.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // فعال‌سازی تقویم شمسی
+            const birthdateInput = document.getElementById('birthdate');
+            const picker = new PersianDatepicker(birthdateInput, {
+                format: 'YYYY/MM/DD', // فرمت تاریخ
+                initialValue: false, // مقدار اولیه
+                autoClose: true, // بسته شدن خودکار پس از انتخاب تاریخ
+                position: 'auto', // موقعیت تقویم
+            });
+        });
+    </script>
+</body>
+</html>

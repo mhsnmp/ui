@@ -3,22 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slide Navbar</title>
+    <title>ورود و ثبت نام</title>
     <link rel="stylesheet" type="text/css" href="../css/loginpagestyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet">
+    <style>
+     
+     
+    </style>
 </head>
 <body>
     <div class="main">  
         <div class="signup">
-            <form onsubmit="return validateForm()"> <!-- تغییر این خط -->
-                <label for="chk" aria-hidden="true">ورود و ثبت نام</label>
-                <input type="tel" name="phone" id="phone" placeholder="09120000000" required="yes" maxlength="11" oninput="validatePhone(this)">
-                <span id="error-message" style="color: red; display: none;">فرمت شماره موبایل اشتباه می باشد (11 رقم باشد)</span>
-                <button type="submit">ارسال کد</button> <!-- تغییر این خط -->
-            </form>
+            <div class="head">
+                <div>ورود و ثبت نام</div>
+            </div>
+            <div id="phone-box" class="phone-box">
+                <form id="phone-form" onsubmit="return validateForm()">
+                    <div class="title"> شماره موبایل خود را وارد کنید</div>
+                    <input type="tel" name="phone" id="phone" placeholder="09120000000" required="yes" maxlength="11" oninput="validatePhone(this)">
+                    <span id="error-message" style="color: red; FONT-SIZE: 14px; margin: 15px auto; display: none;">فرمت شماره موبایل اشتباه می باشد (11 رقم باشد)</span>
+                    <button type="submit">ارسال کد</button>
+                </form>
+            </div>
+
+            <!-- باکس ورود کد احراز -->
+            <div id="verification-box" class="verification-box">
+                <div class="title">کد احراز به شماره <span id="phone-number-display"></span> ارسال شد</div>
+                <div class="otp-inputs">
+                    <input type="text" id="otp1" maxlength="1" onkeydown="validateNumber(event, 'otp1', 'otp2')" oninput="moveToNext('otp1', 'otp2')">
+                    <input type="text" id="otp2" maxlength="1" onkeydown="validateNumber(event, 'otp2', 'otp3')" oninput="moveToNext('otp2', 'otp3')">
+                    <input type="text" id="otp3" maxlength="1" onkeydown="validateNumber(event, 'otp3', 'otp4')" oninput="moveToNext('otp3', 'otp4')">
+                    <input type="text" id="otp4" maxlength="1" onkeydown="validateNumber(event, 'otp4', null)" oninput="moveToNext('otp4', null)">
+                </div>
+                <button onclick="verifyCode()">تایید کد</button>
+                <div class="timer" id="timer">ارسال مجدد کد پس از 60 ثانیه</div>
+                <div class="resend-code" id="resend-code">
+                    <a onclick="resendCode()">ارسال مجدد کد</a>
+                </div>
+            </div>
         </div>
     </div>	
     <script>
+        let countdown = 60; // زمان تایمر
+        let timerInterval; // ذخیره تایمر
+
         function validatePhone(input) {
             // حذف هر چیزی غیر از اعداد
             input.value = input.value.replace(/\D/g, '');
@@ -38,10 +66,69 @@
                 return false; // جلوگیری از ارسال فرم
             } else {
                 errorMessage.style.display = 'none'; // مخفی کردن پیام خطا
-                return true; // اجازه ارسال فرم
+                sendVerificationCode(); // ارسال کد احراز
+                return false; // جلوگیری از ارسال فرم (صفحه رفرش نشود)
+            }
+        }
+
+        function sendVerificationCode() {
+            const phoneNumber = document.getElementById('phone').value; // دریافت شماره تلفن
+            document.getElementById('phone-number-display').textContent = phoneNumber; // نمایش شماره تلفن
+            document.getElementById('phone-box').style.display = 'none';
+            document.getElementById('verification-box').style.display = 'flex';
+            startTimer();
+        }
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            const resendCodeElement = document.getElementById('resend-code');
+            timerInterval = setInterval(() => {
+                countdown--;
+                timerElement.textContent = `ارسال مجدد کد پس از ${countdown} ثانیه`;
+                if (countdown <= 0) {
+                    clearInterval(timerInterval);
+                    timerElement.style.display = 'none'; // مخفی کردن تایمر
+                    resendCodeElement.style.display = 'block'; // نمایش دکمه ارسال مجدد
+                }
+            }, 1000);
+        }
+        function resendCode() {
+            countdown = 60;
+            clearInterval(timerInterval);
+            document.getElementById('timer').style.display = 'block'; // نمایش تایمر
+            document.getElementById('resend-code').style.display = 'none'; // مخفی کردن دکمه ارسال مجدد
+            sendVerificationCode(); // ارسال مجدد کد
+        }
+        function verifyCode() {
+            const otp1 = document.getElementById('otp1').value;
+            const otp2 = document.getElementById('otp2').value;
+            const otp3 = document.getElementById('otp3').value;
+            const otp4 = document.getElementById('otp4').value;
+            const code = otp1 + otp2 + otp3 + otp4;
+            if (code.length === 4) {
+                alert("کد احراز وارد شده: " + code); // پیام تستی
+            } else {
+                alert("لطفاً کد احراز را کامل وارد کنید.");
+            }
+        }
+        function moveToNext(currentId, nextId) {
+            const currentInput = document.getElementById(currentId);
+            if (currentInput.value.length === 1 && nextId) {
+                document.getElementById(nextId).focus();
+            }
+        }
+        function validateNumber(event, currentId, nextId) {
+            const key = event.key; // کلید فشرده شده
+            if (!/\d/.test(key) && key !== 'Backspace') {
+                event.preventDefault(); // جلوگیری از ورود حروف
+                return;
+            }
+            if (key === 'Backspace' && document.getElementById(currentId).value === '') {
+                if (currentId !== 'otp1') {
+                    const prevId = currentId.replace(/\d+/, (match) => parseInt(match) - 1);
+                    document.getElementById(prevId).focus();
+                }
             }
         }
     </script>
 </body>
 </html>
-
